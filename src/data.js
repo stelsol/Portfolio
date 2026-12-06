@@ -22,7 +22,12 @@ export const projects = [
     tags: ["HTML", "CSS", "JavaScript", "Web Design"],
     repo: "https://github.com/stelsol/PromoVale",
     demo: "https://stelsol.github.io/PromoVale/",
-    images: ["./projects/promovale.png"],
+    images: [
+      "./projects/promovale.png",
+      "./projects/promovale-2.png",
+      "./projects/promovale-3.png",
+      "./projects/promovale-4.png",
+    ],
     summary: {
       pt: "Plataforma que reúne promoções de mercados da região para comparar preços. Foi meu TCC do curso de Web Design do Senac.",
       en: "A platform that gathers promotions from local markets so people can compare prices. It was my final project (TCC) for the Web Design course at Senac.",
@@ -277,7 +282,7 @@ export const t = {
     repo: "Ver código no GitHub",
     demo: "Ver site no ar",
     next: "Próximo projeto",
-    footer: "Stelsol · feito por Stella",
+    footer: " Feito por Stelsol ",
   },
   en: {
     nav: {
@@ -311,6 +316,6 @@ export const t = {
     repo: "View code on GitHub",
     demo: "View live site",
     next: "Next project",
-    footer: "Stelsol · made by Stella",
+    footer: " Made by Stelsol ",
   },
 };

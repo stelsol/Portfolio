@@ -1,6 +1,5 @@
 import { Children, useEffect, useRef, useState } from "react";
 
-// Carrossel: qualquer coisa colocada dentro dele vira um slide.
 export default function Carousel({ children, prevLabel, nextLabel }) {
   const ref = useRef(null);
   const items = Children.toArray(children);
@@ -27,29 +26,46 @@ export default function Carousel({ children, prevLabel, nextLabel }) {
     return () => el.removeEventListener("scroll", onScroll);
   }, [items.length]);
 
+  const onKeyDown = (e) => {
+    if (e.key === "ArrowLeft") goTo(active - 1);
+    if (e.key === "ArrowRight") goTo(active + 1);
+  };
+
   const arrow =
-    "flex size-11 cursor-pointer items-center justify-center rounded-full border border-violet bg-ink/75 text-lg transition hover:bg-glow/30 hover:shadow-[0_0_18px_rgba(168,85,247,.45)] disabled:cursor-default disabled:opacity-30 disabled:hover:bg-ink/75 disabled:hover:shadow-none";
+    "flex size-12 cursor-pointer items-center justify-center rounded-full border border-violet bg-ink/75 text-xl transition hover:bg-glow/30 hover:shadow-[0_0_18px_rgba(168,85,247,.45)] disabled:cursor-default disabled:opacity-30 disabled:hover:bg-ink/75 disabled:hover:shadow-none";
 
   return (
-    <div role="region" aria-roledescription="carousel">
-      <div
-        ref={ref}
-        className="-mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-4 py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {items.map((child, i) => (
-          <div
-            key={child.key ?? i}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} / ${items.length}`}
-            className="w-[min(380px,82vw)] shrink-0 snap-start"
-          >
-            {child}
-          </div>
-        ))}
+    <div role="region" aria-roledescription="carousel" onKeyDown={onKeyDown}>
+      <div className="relative">
+        <div
+          ref={ref}
+          style={{ paddingInline: "calc(50% - min(400px, 78vw) / 2)" }}
+          className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth py-10 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [scrollbar-width:none] md:gap-8 [&::-webkit-scrollbar]:hidden"
+        >
+          {items.map((child, i) => (
+            <div
+              key={child.key ?? i}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} / ${items.length}`}
+              // Clicar num card do lado traz ele para o centro, em vez de abrir o projeto
+              onClickCapture={(e) => {
+                if (i !== active) {
+                  e.preventDefault();
+                  goTo(i);
+                }
+              }}
+              className={`w-[min(400px,78vw)] shrink-0 snap-center transition duration-500 ${
+                i === active ? "scale-100 opacity-100" : "scale-90 opacity-50"
+              }`}
+            >
+              {child}
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-2 flex items-center justify-center gap-5">
+      <div className="mt-2 flex items-center justify-center gap-4">
         <button
           className={arrow}
           onClick={() => goTo(active - 1)}
