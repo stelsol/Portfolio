@@ -1,0 +1,4 @@
+Coloque aqui os prints dos projetos (png, jpg ou webp).
+Depois, em src/data.js, no projeto certo, preencha assim:
+images: ['./projects/dashboard-1.png', './projects/dashboard-2.png'],
+O primeiro print vira a capa do card.
