@@ -22,7 +22,7 @@ export const projects = [
     tags: ["HTML", "CSS", "JavaScript", "Web Design"],
     repo: "https://github.com/stelsol/PromoVale",
     demo: "https://stelsol.github.io/PromoVale/",
-    images: [],
+    images: ["./projects/promovale.png"],
     summary: {
       pt: "Plataforma que reúne promoções de mercados da região para comparar preços. Foi meu TCC do curso de Web Design do Senac.",
       en: "A platform that gathers promotions from local markets so people can compare prices. It was my final project (TCC) for the Web Design course at Senac.",
@@ -60,7 +60,7 @@ export const projects = [
     tags: ["HTML", "CSS", "JavaScript"],
     repo: "https://github.com/stelsol/Gerador_Boletim",
     demo: "https://stelsol.github.io/Gerador_Boletim/",
-    images: [], // coloque os prints em public/projects e liste aqui, ex.: './projects/boletim-1.png'
+    images: [],
     summary: {
       pt: "Sistema que cadastra matérias, notas e faltas e gera o boletim do aluno com a média final e a situação em cada matéria.",
       en: "A system that registers subjects, grades and absences and generates the student's report card with the final average and the status in each subject.",
